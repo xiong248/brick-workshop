@@ -1,0 +1,804 @@
+{
+  "version": 1,
+  "title": "山间小屋",
+  "layers": [
+    "底座",
+    "庭院",
+    "墙基",
+    "门窗",
+    "屋檐",
+    "屋顶"
+  ],
+  "pieces": [
+    {
+      "id": "p1",
+      "part": "3028",
+      "color": "grey",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotation": 0,
+      "layer": 1
+    },
+    {
+      "id": "p2",
+      "part": "3032",
+      "color": "green",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "rotation": 90,
+      "layer": 2
+    },
+    {
+      "id": "p3",
+      "part": "3020",
+      "color": "tan",
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p4",
+      "part": "3020",
+      "color": "tan",
+      "x": 8,
+      "y": 1,
+      "z": 0,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p5",
+      "part": "3020",
+      "color": "tan",
+      "x": 4,
+      "y": 1,
+      "z": 2,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p6",
+      "part": "3020",
+      "color": "tan",
+      "x": 8,
+      "y": 1,
+      "z": 2,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p7",
+      "part": "3020",
+      "color": "tan",
+      "x": 4,
+      "y": 1,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p8",
+      "part": "3020",
+      "color": "tan",
+      "x": 8,
+      "y": 1,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p9",
+      "part": "3068",
+      "color": "sand",
+      "x": 5,
+      "y": 2,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p10",
+      "part": "3068",
+      "color": "sand",
+      "x": 8,
+      "y": 2,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p11",
+      "part": "3023",
+      "color": "lime",
+      "x": 0,
+      "y": 2,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p12",
+      "part": "3023",
+      "color": "lime",
+      "x": 1,
+      "y": 2,
+      "z": 5,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p13",
+      "part": "35381",
+      "color": "gold",
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p14",
+      "part": "35381",
+      "color": "coral",
+      "x": 1,
+      "y": 3,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p15",
+      "part": "35381",
+      "color": "coral",
+      "x": 1,
+      "y": 3,
+      "z": 5,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p16",
+      "part": "35381",
+      "color": "gold",
+      "x": 2,
+      "y": 3,
+      "z": 5,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p17",
+      "part": "3062",
+      "color": "brown",
+      "x": 1,
+      "y": 2,
+      "z": 1,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p18",
+      "part": "3003",
+      "color": "green",
+      "x": 0,
+      "y": 5,
+      "z": 0,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p19",
+      "part": "3039",
+      "color": "lime",
+      "x": 0,
+      "y": 8,
+      "z": 0,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p20",
+      "part": "3005",
+      "color": "white",
+      "x": 11,
+      "y": 2,
+      "z": 4,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p21",
+      "part": "3005",
+      "color": "white",
+      "x": 11,
+      "y": 2,
+      "z": 5,
+      "rotation": 0,
+      "layer": 2
+    },
+    {
+      "id": "p22",
+      "part": "3023",
+      "color": "white",
+      "x": 11,
+      "y": 5,
+      "z": 4,
+      "rotation": 90,
+      "layer": 2
+    },
+    {
+      "id": "p23",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p24",
+      "part": "3004",
+      "color": "azure",
+      "x": 5,
+      "y": 2,
+      "z": 0,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p25",
+      "part": "3004",
+      "color": "azure",
+      "x": 7,
+      "y": 2,
+      "z": 0,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p26",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 2,
+      "z": 0,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p27",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 2,
+      "z": 1,
+      "rotation": 90,
+      "layer": 3
+    },
+    {
+      "id": "p28",
+      "part": "3004",
+      "color": "azure",
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "rotation": 90,
+      "layer": 3
+    },
+    {
+      "id": "p29",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 2,
+      "z": 3,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p30",
+      "part": "3004",
+      "color": "brown",
+      "x": 5,
+      "y": 2,
+      "z": 3,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p31",
+      "part": "3004",
+      "color": "azure",
+      "x": 7,
+      "y": 2,
+      "z": 3,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p32",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 2,
+      "z": 3,
+      "rotation": 0,
+      "layer": 3
+    },
+    {
+      "id": "p33",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 5,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p34",
+      "part": "3004",
+      "color": "azure",
+      "x": 5,
+      "y": 5,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p35",
+      "part": "3004",
+      "color": "azure",
+      "x": 7,
+      "y": 5,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p36",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 5,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p37",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 5,
+      "z": 1,
+      "rotation": 90,
+      "layer": 4
+    },
+    {
+      "id": "p38",
+      "part": "3004",
+      "color": "black",
+      "x": 10,
+      "y": 5,
+      "z": 1,
+      "rotation": 90,
+      "layer": 4
+    },
+    {
+      "id": "p39",
+      "part": "3004",
+      "color": "black",
+      "x": 3,
+      "y": 5,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p40",
+      "part": "3004",
+      "color": "brown",
+      "x": 5,
+      "y": 5,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p41",
+      "part": "3004",
+      "color": "black",
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p42",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 5,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p43",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 9,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p44",
+      "part": "3004",
+      "color": "azure",
+      "x": 5,
+      "y": 9,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p45",
+      "part": "3004",
+      "color": "azure",
+      "x": 7,
+      "y": 9,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p46",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 9,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p47",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 9,
+      "z": 1,
+      "rotation": 90,
+      "layer": 4
+    },
+    {
+      "id": "p48",
+      "part": "3004",
+      "color": "azure",
+      "x": 10,
+      "y": 9,
+      "z": 1,
+      "rotation": 90,
+      "layer": 4
+    },
+    {
+      "id": "p49",
+      "part": "3004",
+      "color": "azure",
+      "x": 3,
+      "y": 9,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p50",
+      "part": "3004",
+      "color": "brown",
+      "x": 5,
+      "y": 9,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p51",
+      "part": "3004",
+      "color": "azure",
+      "x": 7,
+      "y": 9,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p52",
+      "part": "3004",
+      "color": "azure",
+      "x": 9,
+      "y": 9,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p53",
+      "part": "3023",
+      "color": "azure",
+      "x": 3,
+      "y": 8,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p54",
+      "part": "3023",
+      "color": "azure",
+      "x": 5,
+      "y": 8,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p55",
+      "part": "3023",
+      "color": "azure",
+      "x": 7,
+      "y": 8,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p56",
+      "part": "3023",
+      "color": "azure",
+      "x": 9,
+      "y": 8,
+      "z": 0,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p57",
+      "part": "3023",
+      "color": "azure",
+      "x": 3,
+      "y": 8,
+      "z": 1,
+      "rotation": 90,
+      "layer": 4
+    },
+    {
+      "id": "p58",
+      "part": "3022",
+      "color": "white",
+      "x": 10,
+      "y": 8,
+      "z": 1,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p59",
+      "part": "3022",
+      "color": "white",
+      "x": 3,
+      "y": 8,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p60",
+      "part": "3023",
+      "color": "brown",
+      "x": 5,
+      "y": 8,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p61",
+      "part": "3022",
+      "color": "white",
+      "x": 7,
+      "y": 8,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p62",
+      "part": "3023",
+      "color": "azure",
+      "x": 9,
+      "y": 8,
+      "z": 3,
+      "rotation": 0,
+      "layer": 4
+    },
+    {
+      "id": "p63",
+      "part": "3020",
+      "color": "white",
+      "x": 3,
+      "y": 12,
+      "z": 0,
+      "rotation": 0,
+      "layer": 5
+    },
+    {
+      "id": "p64",
+      "part": "3020",
+      "color": "white",
+      "x": 7,
+      "y": 12,
+      "z": 0,
+      "rotation": 0,
+      "layer": 5
+    },
+    {
+      "id": "p65",
+      "part": "3020",
+      "color": "white",
+      "x": 3,
+      "y": 12,
+      "z": 2,
+      "rotation": 0,
+      "layer": 5
+    },
+    {
+      "id": "p66",
+      "part": "3020",
+      "color": "white",
+      "x": 7,
+      "y": 12,
+      "z": 2,
+      "rotation": 0,
+      "layer": 5
+    },
+    {
+      "id": "p67",
+      "part": "3039",
+      "color": "orange",
+      "x": 2,
+      "y": 13,
+      "z": 0,
+      "rotation": 180,
+      "layer": 6
+    },
+    {
+      "id": "p68",
+      "part": "3039",
+      "color": "orange",
+      "x": 2,
+      "y": 13,
+      "z": 2,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p69",
+      "part": "3039",
+      "color": "orange",
+      "x": 4,
+      "y": 13,
+      "z": 0,
+      "rotation": 180,
+      "layer": 6
+    },
+    {
+      "id": "p70",
+      "part": "3039",
+      "color": "orange",
+      "x": 4,
+      "y": 13,
+      "z": 2,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p71",
+      "part": "3039",
+      "color": "orange",
+      "x": 6,
+      "y": 13,
+      "z": 0,
+      "rotation": 180,
+      "layer": 6
+    },
+    {
+      "id": "p72",
+      "part": "3039",
+      "color": "orange",
+      "x": 6,
+      "y": 13,
+      "z": 2,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p73",
+      "part": "3039",
+      "color": "orange",
+      "x": 8,
+      "y": 13,
+      "z": 0,
+      "rotation": 180,
+      "layer": 6
+    },
+    {
+      "id": "p74",
+      "part": "3039",
+      "color": "orange",
+      "x": 8,
+      "y": 13,
+      "z": 2,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p75",
+      "part": "3039",
+      "color": "orange",
+      "x": 10,
+      "y": 13,
+      "z": 0,
+      "rotation": 180,
+      "layer": 6
+    },
+    {
+      "id": "p76",
+      "part": "3039",
+      "color": "orange",
+      "x": 10,
+      "y": 13,
+      "z": 2,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p77",
+      "part": "3004",
+      "color": "grey",
+      "x": 8,
+      "y": 16,
+      "z": 1,
+      "rotation": 90,
+      "layer": 6
+    },
+    {
+      "id": "p78",
+      "part": "3022",
+      "color": "grey",
+      "x": 8,
+      "y": 19,
+      "z": 1,
+      "rotation": 0,
+      "layer": 6
+    },
+    {
+      "id": "p79",
+      "part": "3069",
+      "color": "dark",
+      "x": 8,
+      "y": 20,
+      "z": 1,
+      "rotation": 90,
+      "layer": 6
+    }
+  ]
+}
