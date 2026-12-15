@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>它趣 · 宠物创作室</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap bar">
+<a class="logo" href="#home" aria-label="它趣首页">
+<svg viewBox="0 0 64 52" fill="currentColor"><path d="M12 14Q29 -4 50 11Q60 20 56 35Q53 49 31 49Q10 49 7 34Q4 24 12 14Z" fill="white" stroke="currentColor" stroke-width="4"/><path d="M21 8Q0 0 1 25Q2 39 10 33L23 12M42 8Q60 0 63 25Q64 39 55 34L41 12"/><ellipse cx="21" cy="23" rx="2.7" ry="4"/><ellipse cx="43" cy="23" rx="2.7" ry="4"/><path d="M25 29C25 25 39 25 39 29Q32 40 25 29"/><path d="M23 35Q32 43 41 35" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="3"/></svg>它趣<i>TaQu</i></a>
+<nav><a href="#home">首页</a><a href="#portrait">宠物头像</a><a href="#stickers">表情包</a><a href="/bricks/">积木工坊</a></nav>
+<button id="help"><span>?</span> 使用指南</button></div></header>
+<main>
+<section id="home">
+<div class="hero">
+<img src="/img/hero.png" fetchpriority="high" alt="系着蓝领巾、歪头看向镜头的小狗">
+<div class="wrap"><div class="copy">
+<h1>陪伴有形，<br><span>爱有模样<svg viewBox="0 0 300 28"><path fill="white" d="M2 21Q106 -2 297 6L292 14Q148 8 7 27Z"/><path d="M109 24Q192 13 266 19" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/></svg></span>。</h1>
+<p>从聊天里的小头像，到书桌上的积木，让它陪你过每一天。</p>
+<button id="explore">开始创作 <svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v19M4 13l8 8 8-8"/></svg></button>
+</div></div>
+<svg class="rays" viewBox="0 0 90 80" fill="none" stroke="white" stroke-linecap="round" stroke-width="8"><path d="M14 63l31 3M22 24l31 22M64 6l7 27"/></svg>
+</div>
+<div class="cards wrap"></div>
+</section>
+<section id="studio" class="wrap" hidden>
+<div class="heading"><a href="#home">← 返回首页</a><h1></h1></div>
+<div class="work">
+<div class="box">
+<h3>宠物照片</h3>
+<label id="upload"><input type="file" accept="image/png,image/jpeg,image/webp" hidden><img hidden alt="已选照片"><strong>＋ 选择照片</strong><small>支持拖放 JPG、PNG、WebP，最大 10 MB</small></label>
+<div id="looks"><h3>选择头像风格</h3><div id="styles" role="group" aria-label="头像风格"></div></div>
+<div id="options"><h3>选择表情 <button id="all">全选</button></h3><div id="choices"></div></div>
+<p id="note"></p>
+<button id="go" class="primary"></button>
+<small id="status" role="status"></small>
+<button id="copy">复制提示词</button>
+</div>
+<div class="box"><h3 id="title"></h3><div id="results" aria-live="polite"></div></div>
+</div></section>
+</main>
+<dialog><form method="dialog"><button aria-label="关闭">×</button></form><h2>使用指南</h2>
+<p><b>宠物头像</b><br>上传一张清晰近照，选择日系治愈动画、韩系极简涂鸦、羊毛毡玩偶或复古潮流插画。每次生成一张所选风格的头像。圆形小图可预览聊天头像效果，保存时保留完整方图。猫、狗、鸟和爬宠都可以试试。</p>
+<p><b>表情包</b><br>勾选想要的动作。每个动作单独生成一张 PNG，可逐张加字、调整位置和保存。离开页面前请下载作品。</p>
+<p><b>积木工坊</b><br>打开多多的示例模型，或导入自己的图纸。在工坊中旋转查看、更换零件颜色、逐层拆解并导出图纸。</p>
+<p><b>生成设置</b><br>在项目根目录的 .env 文件中填写 OPENAI_API_KEY 并重启服务。生成会将照片发送至 OpenAI，按次产生 API 费用。未配置时可以体验示例或复制提示词。</p></dialog>
+<script type="module" src="/app.mjs"></script>
+</html>
