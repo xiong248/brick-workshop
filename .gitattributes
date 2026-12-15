@@ -1,5 +1,15 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.png binary
-public/bricks/catalog-*.js linguist-generated=true
-public/bricks/manual-data.js linguist-generated=true
+
+# Handwritten frontend, server, tools and tests.
+*.js   linguist-language=JavaScript linguist-detectable=true linguist-vendored=false
+*.mjs  linguist-language=JavaScript linguist-detectable=true linguist-vendored=false
+*.cjs  linguist-language=JavaScript linguist-detectable=true linguist-vendored=false
+*.css  linguist-language=CSS linguist-detectable=true linguist-vendored=false
+*.html linguist-language=HTML linguist-detectable=true linguist-vendored=false
+*.py   linguist-language=Python linguist-detectable=true
+
+# Data bundles are JavaScript containers, not authored source.
+public/bricks/catalog-*.js linguist-generated=true linguist-detectable=false
+public/bricks/manual-data.js linguist-generated=true linguist-detectable=false
