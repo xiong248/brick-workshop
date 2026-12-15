@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #173e37;
+  background: #f6f9f7;
+  font:
+    15px/1.6 'Microsoft YaHei',
+    sans-serif;
+}
+header,
+nav,
+.line,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  padding: 16px 5%;
+  background: white;
+  border-bottom: 1px solid #dde6e1;
+}
+header strong {
+  font-size: 19px;
+  margin-right: auto;
+}
+button,
+select,
+a {
+  font: inherit;
+  color: inherit;
+  background: white;
+  text-decoration: none;
+  border: 1px solid #ccded9;
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover,
+a:hover {
+  border-color: #00866b;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.go {
+  background: #007b61;
+  color: white;
+  font-weight: bold;
+  border: 0;
+  padding: 13px 24px;
+}
+main {
+  max-width: 1240px;
+  margin: 3vh auto;
+  padding: 0 3%;
+}
+article {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  background: white;
+  border: 1px solid #dbe7e1;
+  border-radius: 24px;
+  overflow: hidden;
+}
+section {
+  position: relative;
+  background: radial-gradient(ellipse at center, #edfff7, #b8e7d9);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 50px 12px;
+}
+section svg {
+  width: 100%;
+  max-height: 66vh;
+  display: block;
+}
+section small {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+}
+section button {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+}
+aside {
+  padding: clamp(20px, 3vw, 46px);
+  align-self: center;
+}
+h1,
+h2,
+p {
+  margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  letter-spacing: 1px;
+}
+h2 {
+  font-size: 24px;
+}
+small,
+p {
+  color: #486961;
+}
+small {
+  font-size: 13px;
+}
+.ref {
+  width: 98px;
+  border-radius: 14px;
+}
+hr {
+  border: 0;
+  border-bottom: 1px solid #dbe7e1;
+  margin: 22px 0;
+}
+aside .go {
+  width: 100%;
+  margin-top: 22px;
+}
+nav {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+select {
+  flex: 1;
+  min-width: 0;
+}
+footer {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+  max-height: 40vh;
+  overflow: auto;
+  font-size: 13px;
+}
+.parts div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid #e5eee9;
+  padding: 5px 0;
+}
+.parts b {
+  margin-left: auto;
+}
+.parts i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+}
+progress {
+  width: 100%;
+  accent-color: #007b61;
+}
+.eyes svg {
+  width: 18mm;
+  height: 18mm;
+  margin-right: 6mm;
+}
+#paper {
+  display: none;
+}
+dialog {
+  width: min(600px, 94vw);
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #183c3666;
+}
+dialog .parts {
+  max-height: 65vh;
+}
+@media (max-width: 830px) {
+  article {
+    display: block;
+  }
+  section svg {
+    max-height: 46vh;
+  }
+  header {
+    gap: 6px;
+    padding: 10px;
+  }
+  header strong {
+    font-size: 15px;
+  }
+  button,
+  a,
+  select {
+    font-size: 13px;
+    padding: 7px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav .go {
+    padding: 9px;
+  }
+  aside {
+    padding: 18px;
+  }
+  main {
+    margin: 12px auto;
+  }
+  .parts {
+    max-height: none;
+  }
+  section {
+    padding: 37px 6px 46px;
+  }
+  section small {
+    top: 9px;
+  }
+  section button {
+    bottom: 7px;
+  }
+  dialog .parts {
+    grid-template-columns: 1fr;
+  }
+}
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  body {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  header,
+  main,
+  dialog {
+    display: none !important;
+  }
+  #paper {
+    display: block;
+  }
+  .sheet {
+    break-before: page;
+  }
+  .sheet:first-child {
+    break-before: auto;
+  }
+  .parts {
+    max-height: none;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 12px;
+  }
+  .sheet > svg {
+    display: block;
+    width: 155mm;
+    margin: 3mm auto;
+  }
+  .sheet .parts div {
+    padding: 3px;
+  }
+  .sheet img {
+    width: 32mm;
+  }
+}

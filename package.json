@@ -1,0 +1,19 @@
+{
+  "name": "taqu",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test tests/blueprint.test.cjs tests/portable.test.cjs && node tests/api-check.mjs",
+    "test:browser": "node tests/check.cjs",
+    "build:bird": "node tools/make-bird.cjs",
+    "portable": "node tools/portable.cjs",
+    "format": "prettier --write \"server/*.mjs\" \"public/*.mjs\" \"tests/*.{cjs,mjs}\" \"tools/*.cjs\" \"public/bricks/manual.*\" \"public/style.css\""
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}

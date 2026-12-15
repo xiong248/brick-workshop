@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9fafc">
+  <meta name="description" content="导入积木图纸，用真实乐高零件编辑、旋转和逐层拆解 3D 模型。">
+  <title>积木工坊</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog-index.js"></script>
+  <script defer src="./catalog-geometry.js"></script>
+  <script defer src="./blueprint.js"></script>
+  <script defer src="./ldraw.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./parts-library.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class=brand href=/ style=text-decoration:none;color:inherit title=返回它趣首页>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 34 34"><path fill="#c6f2e7" d="M17 7.5 27 13l-10 5.6L7 13z"/><path fill="#fff" d="M7 13l10 5.6V28L7 22.4z"/><path fill="#75d8b9" d="M17 18.6 27 13v9.4L17 28z"/><path fill="#fff" d="M13.5 9V6.9c0-1.5 7-1.5 7 0V9c0 1.7-7 1.7-7 0"/></svg></span>
+      <span>← 它趣</span>
+    </a>
+    <div class="header-project">
+      <span class="header-divider"></span>
+      <button id="rename" class="project-name" title="重命名图纸"><span id="header-title">山间小屋</span><span data-icon="edit"></span></button>
+      <span id="save-status" class="save-status"><span data-icon="check-circle"></span>已保存在此浏览器</span>
+    </div>
+    <div class="header-actions">
+      <a href="./manual.html" class="button secondary" style="text-decoration:none;white-space:nowrap">多多手册</a>
+      <button class="icon-button help-button" id="help" aria-label="操作帮助" title="操作帮助"><span data-icon="help"></span></button>
+      <button class="button secondary" id="import-open"><span data-icon="import"></span><span>导入图纸</span></button>
+      <button class="button primary" id="export-open"><span data-icon="export"></span><span>导出图纸</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="library panel" aria-label="零件库">
+      <div class="panel-heading">
+        <div class="heading-line"><span class="section-icon" data-icon="bricks"></span><h2>常用零件</h2></div>
+      </div>
+      <div class="library-controls">
+        <button class="button primary open-catalog" id="open-parts" type="button"><span data-icon="plus"></span>添加零件</button>
+        <label class="search-box"><span data-icon="search"></span><input id="part-search" type="search" placeholder="搜索名称、颜色或编号" aria-label="搜索常用零件"></label>
+        <div id="categories" class="categories" aria-label="零件分类"></div>
+      </div>
+      <div id="part-grid" class="part-grid" aria-label="可添加的乐高零件"></div>
+      <div class="library-footer">
+        <span data-icon="verified"></span>
+        <a href="https://www.lego.com/en-gb/pick-and-build/pick-a-brick" target="_blank" rel="noopener">乐高官方零件编号</a>
+      </div>
+    </aside>
+
+    <section class="editor" aria-label="拼搭工作区">
+      <div id="viewport" class="viewport">
+        <canvas id="stage-floor" aria-hidden="true"></canvas>
+        <canvas id="stage" aria-label="3D 积木模型。拖动旋转，点击选择零件。"></canvas>
+        <div class="canvas-heading">
+          <div class="view-label"><span data-icon="cube"></span> 拼搭视图</div>
+          <h1 id="model-title">山间小屋</h1>
+          <div class="model-meta"><span id="model-count"></span><span class="meta-dot"></span><span id="model-layers"></span></div>
+        </div>
+        <div class="canvas-tools">
+          <div class="history-tools">
+            <button id="undo" class="icon-button" title="撤销 (Ctrl+Z)" aria-label="撤销"><span data-icon="undo"></span></button>
+            <button id="redo" class="icon-button" title="重做 (Ctrl+Y)" aria-label="重做"><span data-icon="redo"></span></button>
+          </div>
+          <div class="view-menu">
+            <button type="button" class="orbit-cube" id="orbit-home" title="回到立体视图" aria-label="回到立体视图">
+              <svg viewBox="0 0 62 60" aria-hidden="true"><path d="m31 4 25 14-25 14L6 18Z" fill="#f9fcfc"/><path d="M6 18l25 14v24L6 42z" fill="#e5ecee"/><path d="M31 32l25-14v24L31 56z" fill="#d8e2e7"/><g fill="none" stroke="#afbec7" stroke-linejoin="round"><path d="m31 4 25 14v24L31 56 6 42V18z"/><path d="m6 18 25 14 25-14M31 32v24"/></g><g font-size="10" fill="#3c5668" text-anchor="middle" font-family="sans-serif"><text x="31" y="21">上</text><text x="19" y="39">前</text><text x="43" y="39">右</text></g></svg>
+            </button>
+            <label class="view-select"><select id="camera-direction" aria-label="切换视角"><option value="orbit">立体视图</option><option value="front">正面视图</option><option value="right">右侧视图</option><option value="top">俯视图</option></select><span data-icon="chevron"></span></label>
+          </div>
+        </div>
+        <div id="empty-stage" class="empty-stage" hidden><span data-icon="cube"></span><strong id="empty-title">拼上第一块积木</strong><p id="empty-description">从零件库添加，或导入聊天中完成的图纸</p></div>
+        <div class="canvas-footer">
+          <div class="canvas-bottom-left">
+            <span class="canvas-hint"><span data-icon="mouse"></span>拖动旋转 <span class="meta-dot"></span> 滚轮缩放</span>
+            <button class="button primary canvas-add-part" id="canvas-add-part" type="button"><span data-icon="plus"></span>添加零件</button>
+          </div>
+          <div class="zoom-tools" aria-label="视图缩放">
+            <button class="icon-button" id="zoom-out" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button>
+            <span id="zoom-value">100%</span>
+            <button class="icon-button" id="zoom-in" title="放大" aria-label="放大"><span data-icon="plus"></span></button>
+            <button class="icon-button reset-camera" id="camera-reset" title="适应视图" aria-label="适应视图"><span data-icon="fit"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <section class="layers" aria-label="拼搭层">
+        <div class="layers-header">
+          <div class="heading-line"><span class="section-icon" data-icon="layers"></span><h2>拼搭层</h2><span id="layer-counter" class="layer-counter"></span></div>
+          <div class="layer-actions">
+            <button class="icon-button outlined" id="new-layer" title="添加拼搭层" aria-label="添加拼搭层"><span data-icon="plus"></span></button>
+            <button class="button secondary explode-button" id="explode" aria-pressed="false"><span data-icon="spread"></span><span>爆炸视图</span></button>
+            <button class="icon-button outlined" id="layer-back" title="拆掉顶层" aria-label="拆掉顶层"><span data-icon="left"></span></button>
+            <button class="icon-button outlined" id="layer-next" title="装回一层" aria-label="装回一层"><span data-icon="right"></span></button>
+          </div>
+        </div>
+        <div id="layer-track" class="layer-track"></div>
+      </section>
+    </section>
+
+    <aside class="inspector panel" aria-label="零件编辑">
+      <div class="panel-heading">
+        <div class="heading-line"><span class="section-icon" data-icon="sliders"></span><h2>零件编辑</h2></div>
+        <p>选中模型中的任意一块积木</p>
+      </div>
+      <div class="inspector-tabs" aria-label="零件编辑标签">
+        <button id="properties-tab" aria-pressed="true">属性</button>
+        <button id="structure-tab" aria-pressed="false">模型零件</button>
+        <button id="tray-tab" aria-pressed="false">拆件盒<span id="tray-count"></span></button>
+      </div>
+      <div id="inspector-body" class="inspector-body"></div>
+      <div class="inspector-footer"><span data-icon="info"></span><button type="button" id="shortcut-help">查看操作说明</button></div>
+    </aside>
+  </main>
+
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <div class="modal-head"><h2 id="dialog-title"></h2><button class="icon-button" id="close-modal" type="button" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <dialog id="parts-catalog" class="catalog-dialog" aria-labelledby="catalog-title">
+    <header class="catalog-head">
+      <div><h2 id="catalog-title">全部零件库</h2><p>按分类和形状挑选积木</p></div>
+      <button class="icon-button" id="close-parts" type="button" aria-label="关闭零件库"><span data-icon="close"></span></button>
+    </header>
+    <div class="catalog-layout">
+      <nav id="catalog-families" class="catalog-families" aria-label="全部零件分类"></nav>
+      <section class="catalog-results" aria-label="零件结果">
+        <div class="catalog-filter">
+          <label class="search-box"><span data-icon="search"></span><input id="catalog-search" type="search" placeholder="搜索名称、颜色或编号" aria-label="搜索名称、颜色或编号"></label>
+          <div class="catalog-mobile-family"><select id="catalog-families-mobile" aria-label="选择零件分类"></select><span data-icon="chevron"></span></div>
+        </div>
+        <div class="catalog-result-heading">
+          <h3 id="catalog-category"></h3>
+          <span id="catalog-count" aria-live="polite"></span>
+        </div>
+        <div id="catalog-grid" class="catalog-grid" aria-label="可选零件缩略图"></div>
+        <div id="catalog-pages" class="catalog-pages" aria-label="切换零件页"></div>
+      </section>
+      <aside id="catalog-detail" class="catalog-detail" aria-label="所选零件的预览"></aside>
+    </div>
+    <footer class="catalog-credit">
+      <a href="https://rebrickable.com/downloads/" target="_blank" rel="noopener">零件数据 Rebrickable</a>
+      <a href="https://library.ldraw.org/updates" target="_blank" rel="noopener">3D 模型 LDraw.org</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+    </footer>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

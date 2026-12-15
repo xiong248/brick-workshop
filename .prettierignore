@@ -1,0 +1,4 @@
+public/bricks/catalog-*.js
+public/bricks/manual-data.js
+public/bricks/*.json
+artifacts/

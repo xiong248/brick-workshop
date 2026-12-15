@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>多多 · 红尾小鹦鹉搭建手册</title>
+  <link rel="stylesheet" href="./manual.css" />
+  <header>
+    <strong>它趣　/　搭建手册</strong><button onclick="list.showModal()">备料清单</button
+    ><button onclick="print()">打印手册</button>
+  </header>
+  <main>
+    <article>
+      <section id="stage"></section>
+      <aside id="info"></aside>
+    </article>
+    <nav id="bar"></nav>
+    <footer>
+      <button onclick="save()">下载图纸 JSON</button><button onclick="csv()">导出用料 CSV</button
+      ><a id="studio" href="./?duoduo">在工坊查看 3D 图纸</a>
+    </footer>
+  </main>
+  <dialog id="list"></dialog>
+  <div id="paper"></div>
+  <script src="./manual-data.js"></script>
+  <script src="./manual.js"></script>
+</html>

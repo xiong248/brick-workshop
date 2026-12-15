@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+public/bricks/catalog-*.js linguist-generated=true
+public/bricks/manual-data.js linguist-generated=true
